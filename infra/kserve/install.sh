@@ -102,7 +102,7 @@ log "Runtimes de modèles (ClusterServingRuntimes : sklearn, triton, ...)"
 # On conserve uniquement les ClusterServingRuntime nécessaires au cours.
 tmp_runtimes="$(mktemp)"
 trap 'rm -f "${tmp_runtimes}"' EXIT
-curl -fsSL "${KSERVE_URL}/kserve-cluster-resources.yaml" |
+curl --proto "=https" --proto-redir "=https" -fsSL "${KSERVE_URL}/kserve-cluster-resources.yaml" |
   awk 'BEGIN { RS="---"; ORS="---\n" } /kind: ClusterServingRuntime/ { print }' > "${tmp_runtimes}"
 grep -q '^kind: ClusterServingRuntime' "${tmp_runtimes}"
 grep -q 'name: kserve-sklearnserver' "${tmp_runtimes}"
