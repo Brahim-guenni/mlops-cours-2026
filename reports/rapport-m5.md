@@ -1,6 +1,6 @@
 # Rapport — Lab 5 : serving avec KServe
 
-Binôme : TODO · Dataset : `german-credit` · Modèle : `scoring-model` v3  
+Binôme : Guenni Mohamed Brahim et Hamandy Haythem · Dataset : `german-credit` · Modèle : `scoring-model` v3  
 Seuil de décision servi : `0.3182`
 
 ## 1. Résumé
