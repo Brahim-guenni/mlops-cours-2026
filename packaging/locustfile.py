@@ -14,11 +14,7 @@ from src.dataset_config import load_config  # noqa: E402
 cfg = load_config(ROOT / "dataset.yaml")
 test = pd.read_csv(ROOT / "data/processed/test.csv")[cfg.features]
 
-ROWS = (
-    test.astype(object)
-    .where(test.notna(), None)
-    .to_dict("records")
-)
+ROWS = test.astype(object).where(test.notna(), None).to_dict("records")
 
 
 class PredictUser(HttpUser):

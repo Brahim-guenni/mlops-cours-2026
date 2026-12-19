@@ -4,7 +4,6 @@ import os
 import random
 
 from locust import HttpUser, between, task
-
 from payloads import complete_rows, load_rows, v1_body, v2_body
 
 ISVC_HOST = os.getenv("ISVC_HOST", "")

@@ -8,7 +8,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT))
 
-from src.dataset_config import load_config
+from src.dataset_config import load_config  # noqa: E402
 
 cfg = load_config(ROOT / "dataset.yaml")
 
@@ -19,10 +19,7 @@ def load_rows(csv: Path = ROOT / "data/processed/test.csv") -> list[dict]:
 
 
 def complete_rows(rows: list[dict]) -> list[dict]:
-    return [
-        r for r in rows
-        if all(r[c] is not None for c in cfg.numeric)
-    ]
+    return [r for r in rows if all(r[c] is not None for c in cfg.numeric)]
 
 
 def v1_body(rows: list[dict]) -> dict:

@@ -1,4 +1,3 @@
-
 """Étape 1 — récupère scoring-model@champion dans MLflow et l'exporte en ONNX.
 
 Usage (depuis la racine du repo, après `set -a && source .env && set +a`) :
@@ -103,9 +102,7 @@ metadata = {
     "onnx_sha256": hashlib.sha256(onnx_bytes).hexdigest(),
     "exported_at": datetime.now(UTC).isoformat(timespec="seconds"),
 }
-(MODEL_DIR / "metadata.json").write_text(
-    json.dumps(metadata, indent=2, ensure_ascii=False)
-)
+(MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False))
 
 size_kb = onnx_path.stat().st_size / 1024
 print(f"ONNX exported: {size_kb:.1f} kB -> {onnx_path.relative_to(ROOT)}")
