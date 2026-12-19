@@ -1,4 +1,3 @@
-
 """Construit un corps JSON pour POST /predict à partir de vraies lignes de test.
 
 Usage (racine du repo) :
