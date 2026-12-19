@@ -68,7 +68,8 @@ def render_python(folder: Path) -> list[dict]:
                     node = doc
                     for key in parents:
                         node = node[key]
-                    assert op["op"] in ("replace", "add") and (op["op"] == "add" or last in node)
+                    assert op["op"] in ("replace", "add")
+                    assert op["op"] == "add" or last in node
                     node[last] = op["value"]
     return docs
 
@@ -118,7 +119,8 @@ def test_applications_argocd():
     apps = list(yaml.safe_load_all((ROOT / "k8s" / "argocd-app.yaml").read_text()))
     assert sorted(a["metadata"]["name"] for a in apps) == ["scoring-prod", "scoring-staging"]
     for app in apps:
-        assert app["apiVersion"] == "argoproj.io/v1alpha1" and app["kind"] == "Application"
+        assert app["apiVersion"] == "argoproj.io/v1alpha1"
+        assert app["kind"] == "Application"
         env = app["metadata"]["name"].removeprefix("scoring-")
         assert app["spec"]["source"]["path"] == f"k8s/overlays/{env}"
         assert app["spec"]["source"]["targetRevision"] == "main"
@@ -139,7 +141,8 @@ def test_gitops_modifie_sans_casser(tmp_path):
     assert gitops.read_canary(tmp_path) == 10
     after = (tmp_path / gitops.CANARY).read_text().splitlines()
     changed = [(a, b) for a, b in zip(before, after, strict=True) if a != b]
-    assert len(changed) == 1 and "canaryTrafficPercent" in changed[0][1]
+    assert len(changed) == 1
+    assert "canaryTrafficPercent" in changed[0][1]
     isvc = render_python(tmp_path / "k8s" / "overlays" / "prod")[0]
     assert isvc["spec"]["predictor"]["canaryTrafficPercent"] == 10
     with pytest.raises(SystemExit):
