@@ -1,0 +1,3 @@
+Skops trust inspection — champion model
+File: /tmp/champion/model.skops
+['numpy.dtype']

@@ -1,0 +1,30 @@
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:01,  5.71it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:01,  5.71it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00,  7.51it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00,  7.51it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00,  7.51it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00,  7.51it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00,  7.51it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00,  7.51it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 10.64it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 10.64it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00,  9.96it/s]
+
+refus_net — demande 819 : P(bad) = 0.930 → REFUS
+  vers le refus : credit_amount = 15857 (+1.18)
+                  checking_status = <0 (+0.63)
+                  personal_status = male div/sep (+0.40) [attribut sensible]
+  vers l'accord : installment_commitment = 2 (-0.27)
+                  other_payment_plans = none (-0.14)
+                  purpose = other (-0.13)
+  bascule si l'on change seulement : aucun
+
+acceptation_nette — demande 160 : P(bad) = 0.033 → ACCORD
+  vers le refus : num_dependents = 2 (+0.18)
+                  own_telephone = none (+0.12)
+                  existing_credits = 2 (+0.07)
+  vers l'accord : checking_status = no checking (-0.68)
+                  installment_commitment = 1 (-0.54)
+                  savings_status = no known savings (-0.53)
+  bascule si l'on change seulement : aucun
+
+cas_limite — demande 278 : P(bad) = 0.317 → ACCORD
+  vers le refus : checking_status = <0 (+0.63)
+                  personal_status = male div/sep (+0.40) [attribut sensible]
+                  credit_history = existing paid (+0.15)
+  vers l'accord : savings_status = no known savings (-0.53)
+                  installment_commitment = 2 (-0.27)
+                  duration = 12 (-0.22)
+  bascule si l'on change seulement : age -> <25
+
+-> 3 waterfall(s) + reports/explanations_local.md
