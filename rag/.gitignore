@@ -2,3 +2,10 @@
 __pycache__/
 # PDF du cours : distribués sur l'espace de cours, à ne pas republier dans votre fork public
 docs/*.pdf
+
+# Logs locaux
+*.log
+
+# Environnements et caches Python
+.venv/
+__pycache__/
